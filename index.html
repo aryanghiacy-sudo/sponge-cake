@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Sponge Cake">
+<meta name="theme-color" content="#f6b800">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<title>Sponge Cake</title>
+<link rel="preload" href="fraunces-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="figtree-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Fraunces;font-weight:600 700;font-display:swap;src:url(fraunces-700.woff2) format("woff2")}
+@font-face{font-family:Figtree;font-weight:400 500;font-display:swap;src:url(figtree-400.woff2) format("woff2")}
+@font-face{font-family:Figtree;font-weight:600;font-display:swap;src:url(figtree-600.woff2) format("woff2")}
+@font-face{font-family:Figtree;font-weight:700;font-display:swap;src:url(figtree-700.woff2) format("woff2")}
+/* VOICE everyday, a bake-along at the counter
+   IDEA a pastry-kitchen prep card: pick your pan, everything rescales, timers live on the steps
+   PICTURE three cake pans drawn to true relative size, the chosen one filled with golden sponge
+   COLOUR yolk yellow field, white ground, cocoa ink, bowl pink accent
+   TYPE Fraunces display + Figtree text
+   LAYOUT laptop: yellow band with title + pans, then left column ingredients/prep, right column steps. Phone: band, pans, ingredients, prep, steps; timer pill fixed at bottom */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#18130e);--ink:light-dark(#26180c,#f6ede0);--mut:light-dark(#76604a,#bca78e);--line:light-dark(#efe4d2,#33291f);--card:light-dark(#fffaf0,#221a13);--yolk:#f6b800;--yolk2:light-dark(#fff3c4,#3b2d0e);--pink:light-dark(#d9877c,#e49a8f);--pink2:light-dark(#fbe7e3,#3a2320);--sponge:#e9b75a;--crust:#b9772e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;background:var(--yolk)}
+main{background:var(--bg)}
+header{background:var(--yolk);color:#26180c;padding-top:calc(env(safe-area-inset-top,0px) + 28px);padding-bottom:26px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+h1{font:700 clamp(38px,6vw,56px)/1.02 Fraunces,Georgia,serif;letter-spacing:-.02em;margin:0}
+.lede{margin:8px 0 0;font-size:17px;max-width:34ch}
+.pans{display:flex;gap:10px;align-items:flex-end}
+.pan{background:none;border:0;padding:6px 4px;cursor:pointer;display:grid;justify-items:center;gap:4px;font:600 15px Figtree,sans-serif;color:#26180c;border-radius:12px}
+.pan:focus-visible{outline:3px solid #26180c;outline-offset:2px}
+.pan svg{display:block;overflow:visible}
+.pan .rim{fill:#fff8e6;stroke:#26180c;stroke-width:2.5}
+.pan .cake{opacity:0;transition:opacity .25s}
+.pan[aria-pressed=true] .cake{opacity:1}
+.pan[aria-pressed=true] span{background:#26180c;color:var(--yolk);border-radius:99px;padding:0 10px}
+.facts{display:flex;flex-wrap:wrap;gap:12px 22px;margin-top:20px;padding-top:16px;border-top:1.5px solid rgba(38,24,12,.25)}
+.facts b{font:700 clamp(22px,5vw,28px)/1 Fraunces,serif;display:block;white-space:nowrap}
+.facts small{font-size:14px}
+main{padding-block:28px calc(120px + env(safe-area-inset-bottom,0px))}
+.grid{display:grid;gap:28px}
+@media(min-width:900px){.grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:44px}.side{position:sticky;top:16px;align-self:start}}
+h2{font:700 26px/1.1 Fraunces,serif;letter-spacing:-.01em;margin:0 0 12px}
+.ing{list-style:none;margin:0 0 26px;padding:0;border-top:1.5px solid var(--ink)}
+.ing li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.ing .amt{font-weight:700;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+.ing .note{grid-column:1/-1;color:var(--mut);font-size:14px;margin-top:-4px}
+.ing .late{background:var(--pink2);margin:0 -10px;padding:10px;border-radius:10px;border-bottom:0}
+.prep{list-style:none;margin:0;padding:0}
+.prep label{display:flex;gap:12px;align-items:flex-start;padding:8px 0;cursor:pointer}
+.prep input{width:22px;height:22px;accent-color:var(--crust);margin:2px 0 0;flex:none}
+.prep input:checked+span{color:var(--mut);text-decoration:line-through}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 16px 16px 14px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 12px}
+.step.key{border-color:var(--yolk);box-shadow:inset 0 0 0 1px var(--yolk)}
+.step.done{opacity:.5}
+.num{width:40px;height:40px;border-radius:50%;border:2px solid var(--ink);background:none;color:var(--ink);font:700 18px Fraunces,serif;cursor:pointer}
+.step.done .num{background:var(--ink);color:var(--bg)}
+.step h3{margin:6px 0 2px;font-size:18px;line-height:1.3}
+.step p{margin:0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tag{font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--yolk2);white-space:nowrap}
+.tag.warn{background:var(--pink2);color:light-dark(#8e3b31,#f3b8ae)}
+.tbtn{margin-top:12px;font:700 16px Figtree,sans-serif;border:0;border-radius:12px;padding:12px 18px;background:var(--ink);color:var(--bg);cursor:pointer;min-height:44px}
+.tbtn:hover{opacity:.88}
+.ref{grid-column:2;margin-top:12px;display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;align-items:center;background:var(--bg);border-radius:12px;padding:8px;border:1px dashed var(--line)}
+.ref img{width:120px;height:150px;object-fit:cover;border-radius:8px;cursor:zoom-in;display:block}
+.ref b{display:block;font-size:15px}
+.ref span{font-size:14px;color:var(--mut)}
+.body{grid-column:2}
+.looks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 26px}
+.looks figure{margin:0}
+.looks img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px;cursor:zoom-in;display:block}
+.looks figcaption{font-size:14px;margin-top:6px}
+.rules{background:var(--yolk2);border-radius:14px;padding:14px 16px;font-size:15px}
+.rules p{margin:4px 0}
+.donewhen{margin-top:16px;background:var(--pink2);border-radius:14px;padding:14px 16px}
+.reset{background:none;border:1px solid var(--line);color:var(--mut);border-radius:10px;padding:8px 14px;font:600 14px Figtree,sans-serif;cursor:pointer;margin-top:14px}
+.wake{margin-left:auto;align-self:center;background:rgba(38,24,12,.1);color:#26180c;border:1.5px solid #26180c;border-radius:99px;padding:10px 16px;font:700 15px Figtree,sans-serif;cursor:pointer;min-height:44px;white-space:nowrap}
+.wake[aria-pressed=true]{background:#26180c;color:var(--yolk)}
+#pill{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));background:#26180c;color:#fff3c4;border-radius:99px;padding:10px 12px 10px 20px;display:flex;align-items:center;gap:14px;box-shadow:0 6px 20px rgba(0,0,0,.25);z-index:5;max-width:calc(100vw - 32px)}
+#pill .t{font:700 28px/1 Fraunces,serif;font-variant-numeric:tabular-nums}
+#pill .l{font-size:13px;line-height:1.2}
+#pill button{background:var(--yolk);color:#26180c;border:0;border-radius:99px;font:700 14px Figtree,sans-serif;padding:10px 14px;cursor:pointer}
+#pill.ring{animation:ring .5s ease-in-out infinite alternate}
+@keyframes ring{to{background:#b5566a}}
+@media(prefers-reduced-motion:reduce){#pill.ring{animation:none;background:#b5566a}}
+#zoom{position:fixed;inset:0;background:rgba(20,12,6,.88);display:grid;place-items:center;padding:24px;z-index:9;cursor:zoom-out}
+#zoom img{max-height:88vh;max-width:100%;border-radius:12px}
+#zoom p{color:#fff;text-align:center;margin:10px 0 0}
+@media(max-width:600px){.top{grid-template-columns:1fr}.pans{justify-content:space-between}.ref{grid-column:1/-1}.body{grid-column:2}}
+</style>
+
+<header class="band">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Sponge Cake</h1>
+        <p class="lede">Pick your pan. Every amount and time below changes to match.</p>
+      </div>
+      <div class="pans" id="pans" role="group" aria-label="Pan size"></div>
+    </div>
+    <div class="facts"><div class="facts" id="facts" style="margin:0;padding:0;border:0"></div><button class="wake" id="wake" aria-pressed="false" hidden>Keep screen on</button></div>
+  </div>
+</header>
+
+<main class="band">
+  <div class="wrap grid">
+    <section class="side">
+      <h2>Ingredients</h2>
+      <ul class="ing" id="ing"></ul>
+      <h2>Prep first</h2>
+      <ul class="prep" id="prep"></ul>
+    </section>
+    <section>
+      <h2>Method</h2>
+      <ol class="steps" id="steps"></ol>
+      <div class="donewhen"><b>Done when</b> the top is golden and springs back, a toothpick comes out clean, and the edges just pull from the pan.</div>
+      <h2 style="margin-top:30px">How it should look</h2>
+      <div class="looks">
+        <figure><img src="peaks.jpg" alt="Stiff, glossy egg white peaks in a pink bowl" data-c="Whites: stiff, glossy peaks that hold their shape"><figcaption><b>Whites, step 3.</b> Stiff, glossy, peaks hold.</figcaption></figure>
+        <figure><img src="yolks.jpg" alt="Pale, thick beaten yolks dripping from the whisk" data-c="Yolks after 2 min: pale, thick, falls in ribbons"><figcaption><b>Yolks, step 6.</b> Pale, thick, falls in ribbons.</figcaption></figure>
+      </div>
+      <div class="rules">
+        <p><b>Room-temp eggs</b> whip higher.</p>
+        <p><b>Grease-free bowl</b> for the whites.</p>
+        <p><b>Fold, never stir.</b> The whites are the rise.</p>
+        <p><b>Bare pan sides</b> let the cake climb. Oil goes in the batter, never on the pan.</p>
+      </div>
+      <button class="reset" id="reset">Clear all ticks</button>
+    </section>
+  </div>
+</main>
+
+<div id="pill" hidden><div><div class="t" id="pt">2:00</div><div class="l" id="pl"></div></div><button id="pstop">Stop</button></div>
+<div id="zoom" hidden><div><img id="zimg" alt=""><p id="zc"></p></div></div>
+
+<script>
+{
+const PANS={6:{eggs:3,bake:[22,25]},8:{eggs:5,bake:[25,30]},10:{eggs:8,bake:[30,35]}};
+const frac=x=>{const w=Math.floor(x),r=Math.round((x-w)*4)/4,f={0.25:'¼',0.5:'½',0.75:'¾'}[r]||'';return (w?w+(f?' ':''):'')+f||'0'};
+let size=8,store={};
+try{store=JSON.parse(localStorage.getItem('sponge')||'{}');size=store.size||8}catch(e){}
+const save=()=>{try{localStorage.setItem('sponge',JSON.stringify(store))}catch(e){}};
+store.prep=store.prep||{};store.steps=store.steps||{};
+
+const calc=s=>{const e=PANS[s].eggs,sug=25*e;return{s,e,sug,sw:Math.ceil(sug/2),sy:Math.floor(sug/2),fl:35*e,bp:frac(e/4),wat:frac(e/2),oil:frac(e/2),bake:PANS[s].bake}};
+
+const pansEl=document.getElementById('pans');
+pansEl.innerHTML=[6,8,10].map(s=>{const d=s*8.6,r=d/2,c=r+3;return `<button class="pan" data-s="${s}" aria-pressed="false" aria-label="${s} inch pan"><svg width="${d+6}" height="${d+6}"><circle class="rim" cx="${c}" cy="${c}" r="${r}"/><g class="cake"><circle cx="${c}" cy="${c}" r="${r-4}" fill="var(--crust)"/><circle cx="${c-r*.08}" cy="${c-r*.08}" r="${r*.78}" fill="var(--sponge)"/><circle cx="${c-r*.22}" cy="${c-r*.25}" r="${r*.3}" fill="#f4d48f"/></g></svg><span>${s}"</span></button>`}).join('');
+pansEl.onclick=ev=>{const b=ev.target.closest('.pan');if(b){size=+b.dataset.s;store.size=size;save();render()}};
+
+const STEPS=[
+ {h:'Separate the eggs',p:k=>`Whites into the clean mixer bowl, ${k.e} yolks into a small bowl. Not a speck of yolk in the whites.`},
+ {h:'Whip whites to foam',p:()=>`Beat until foamy and white.`,tags:['Speed 5–6 (medium)','About 1 min']},
+ {h:'Add sugar, whip stiff',p:k=>`Add the <b>${k.sw} g</b> sugar gradually, then whip until glossy and the peaks stand straight up.`,tags:['Speed 8–9 (high)'],ref:['peaks.jpg','This is stiff','Glossy, holds sharp peaks. Stop here.']},
+ {h:'Move the whites',p:()=>`Scrape them into the second large bowl. No need to wash the mixer bowl.`},
+ {h:'Yolks, sugar and vanilla in the bowl',p:k=>`Add the ${k.e} yolks, <b>${k.sy} g</b> sugar and <b>1 capful vanilla</b> to the mixer bowl.`,tags:[['Vanilla goes in now, before beating','warn']]},
+ {h:'Beat exactly 2 minutes',p:()=>`Until pale and thick. Time it.`,tags:[['Highest speed','warn'],'Exactly 2:00'],timer:[120,'Yolks: highest speed'],key:1,ref:['yolks.jpg','This is right','Pale, thick, falls off the whisk in ribbons.']},
+ {h:'Then add hot water and oil',p:k=>`Add <b>${k.wat} tbsp hot water</b> and <b>${k.oil} tbsp oil</b> and mix them in.`,tags:[['Only after the 2 minutes','warn']],key:1},
+ {h:'Fold in the whites',p:()=>`Stir the yolks once with the spatula, add the whites, and fold gently: cut down the middle, sweep the bottom, turn the bowl.`},
+ {h:'Fold in the flour, 2 additions',p:k=>`Sift half the flour mix over the batter, fold until nearly gone, then the rest. Stop when no streaks remain.`,tags:['Fold, never stir']},
+ {h:'Pan, toothpick, tap',p:k=>`Pour into the ${k.s}" pan. Run a toothpick in circles through the batter, then tap the pan on the counter 3–4 times.`},
+ {h:'Bake',p:k=>`350°F for <b>${k.bake[0]}–${k.bake[1]} min</b>. Don't open the oven before ${k.bake[0]} min.`,tags:k=>['350°F actual',`${k.bake[0]}–${k.bake[1]} min`],timerK:k=>[k.bake[0]*60,`Bake: check at ${k.bake[0]} min`]},
+ {h:'Cool',p:()=>`10 min in the pan, run a knife around the sides, turn out, peel off the parchment. Cool fully before cutting.`,timer:[600,'Cooling in pan']}
+];
+
+const tag=t=>Array.isArray(t)?`<span class="tag ${t[1]}">${t[0]}</span>`:`<span class="tag">${t}</span>`;
+
+function render(){
+  const k=calc(size);
+  pansEl.querySelectorAll('.pan').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.s===size));
+  document.getElementById('facts').innerHTML=`<div><b>${k.e} eggs</b><small>room temperature</small></div><div><b>350°F</b><small>actual, check with a thermometer</small></div><div><b>${k.bake[0]}–${k.bake[1]} min</b><small>bake time</small></div>`;
+  document.getElementById('ing').innerHTML=[
+    ['Eggs',`${k.e} large`,'Room temperature, separated'],
+    ['Sugar',`${k.sug} g`,`${k.sw} g for whites · ${k.sy} g for yolks`],
+    ['Flour',`${k.fl} g`,'Sifted with the baking powder'],
+    ['Baking powder',`${k.bp} tsp`,''],
+    ['Vanilla extract','1 capful','With the yolks, before beating'],
+    ['Hot water',`${k.wat} tbsp`,'Just boiled · 1 tbsp per 2 eggs · after the 2-min beat','late'],
+    ['Oil',`${k.oil} tbsp`,'Neutral · 1 tbsp per 2 eggs · after the 2-min beat','late']
+  ].map(([n,a,no,c])=>`<li class="${c||''}"><span>${n}</span><span class="amt">${a}</span>${no?`<span class="note">${no}</span>`:''}</li>`).join('');
+  const prep=[
+    'Take the eggs out 1 hour ahead, or sit them in warm tap water for 10 min.',
+    'Preheat to <b>350°F actual</b>. Check with an oven thermometer.',
+    `Line the ${k.s}" pan, <b>bottom only</b>, with parchment. Sides bare, no grease.`,
+    `Boil the kettle. You need <b>${k.wat} tbsp</b> hot water.`,
+    `Measure <b>${k.oil} tbsp oil</b> into a small cup.`,
+    `Weigh the sugar into two bowls: <b>${k.sw} g</b> and <b>${k.sy} g</b>.`,
+    `Sift <b>${k.fl} g flour</b> with <b>${k.bp} tsp baking powder</b>.`,
+    'Wipe the mixer bowl and whisk completely clean and dry.',
+    'Set out a second large bowl, spatula, toothpick, thin knife and rack.'
+  ];
+  document.getElementById('prep').innerHTML=prep.map((t,i)=>`<li><label><input type="checkbox" id="p${i}" data-i="${i}" ${store.prep[i]?'checked':''}><span>${t}</span></label></li>`).join('');
+  document.getElementById('steps').innerHTML=STEPS.map((st,i)=>{
+    const tags=typeof st.tags==='function'?st.tags(k):st.tags||[];
+    const tm=st.timerK?st.timerK(k):st.timer;
+    return `<li class="step ${st.key?'key':''} ${store.steps[i]?'done':''}" data-i="${i}">
+      <button class="num" data-i="${i}" aria-label="Mark step ${i+1} done">${i+1}</button>
+      <div><h3>${st.h}</h3><p>${st.p(k)}</p>${tags.length?`<div class="tags">${tags.map(tag).join('')}</div>`:''}
+      ${tm?`<button class="tbtn" data-sec="${tm[0]}" data-l="${tm[1]}">Start ${Math.floor(tm[0]/60)}:00 timer</button>`:''}</div>
+      ${st.ref?`<div class="ref"><img src="${st.ref[0]}" alt="${st.ref[1]}" data-c="${st.ref[2]}"><div><b>${st.ref[1]}</b><span>${st.ref[2]} Tap to enlarge.</span></div></div>`:''}
+    </li>`}).join('');
+}
+
+document.getElementById('prep').onchange=e=>{store.prep[e.target.dataset.i]=e.target.checked;save()};
+document.getElementById('steps').onclick=e=>{
+  const n=e.target.closest('.num');
+  if(n){const i=n.dataset.i;store.steps[i]=!store.steps[i];save();n.closest('.step').classList.toggle('done',store.steps[i]);return}
+  const t=e.target.closest('.tbtn');if(t)startTimer(+t.dataset.sec,t.dataset.l);
+};
+document.getElementById('reset').onclick=()=>{store.prep={};store.steps={};save();render()};
+
+let tEnd=0,tInt=null,actx=null,wl=null,wantWake=false;
+const wakeBtn=document.getElementById('wake');
+async function lockOn(){try{if(!('wakeLock' in navigator))return;wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null})}catch(e){}}
+function setWake(on){wantWake=on;wakeBtn.setAttribute('aria-pressed',on);wakeBtn.textContent=on?'Screen stays on':'Keep screen on';if(on)lockOn();else if(wl){wl.release();wl=null}}
+if('wakeLock' in navigator){wakeBtn.hidden=false;wakeBtn.onclick=()=>setWake(!wantWake)}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&wantWake&&!wl)lockOn()});
+const pill=document.getElementById('pill'),pt=document.getElementById('pt'),pl=document.getElementById('pl');
+const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+function beep(){try{const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=880;o.connect(g);g.connect(actx.destination);g.gain.setValueAtTime(.3,actx.currentTime);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+.6);o.start();o.stop(actx.currentTime+.6)}catch(e){}}
+function startTimer(sec,label){
+  try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+  try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume()}catch(e){}
+  if(!wantWake)setWake(true);
+  clearInterval(tInt);tEnd=Date.now()+sec*1000;store.timer={end:tEnd,label};save();runTimer(label)}
+function runTimer(label){pl.textContent=label;pill.hidden=false;pill.classList.remove('ring');
+  const tick=()=>{const left=Math.max(0,Math.round((tEnd-Date.now())/1000));pt.textContent=fmt(left);
+    if(left<=0){clearInterval(tInt);delete store.timer;save();pt.textContent='Done';pill.classList.add('ring');let n=0;const b=setInterval(()=>{beep();if(++n>5)clearInterval(b)},700);try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}}};
+  tick();tInt=setInterval(tick,250);
+}
+document.getElementById('pstop').onclick=()=>{clearInterval(tInt);pill.hidden=true;pill.classList.remove('ring');delete store.timer;save()};
+if(store.timer&&store.timer.end>Date.now()-60000){tEnd=store.timer.end;runTimer(store.timer.label)}
+
+const zoom=document.getElementById('zoom');
+document.body.addEventListener('click',e=>{const im=e.target.closest('.ref img,.looks img');if(im){document.getElementById('zimg').src=im.getAttribute('src');document.getElementById('zc').textContent=im.dataset.c;zoom.hidden=false}});
+zoom.onclick=()=>zoom.hidden=true;
+document.addEventListener('keydown',e=>{if(e.key==='Escape')zoom.hidden=true});
+
+render();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
