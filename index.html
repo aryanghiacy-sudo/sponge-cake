@@ -3,153 +3,294 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Sponge Cake">
-<meta name="theme-color" content="#f6b800">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon-180.png">
-<link rel="icon" type="image/png" href="icon-192.png">
-<title>Sponge Cake</title>
-<link rel="preload" href="fraunces-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="figtree-400.woff2" as="font" type="font/woff2" crossorigin>
+<title>Arian's Sponge Cake</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#ff9f1c"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Sponge Cake"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png">
 <style>
-@font-face{font-family:Fraunces;font-weight:600 700;font-display:swap;src:url(fraunces-700.woff2) format("woff2")}
-@font-face{font-family:Figtree;font-weight:400 500;font-display:swap;src:url(figtree-400.woff2) format("woff2")}
-@font-face{font-family:Figtree;font-weight:600;font-display:swap;src:url(figtree-600.woff2) format("woff2")}
-@font-face{font-family:Figtree;font-weight:700;font-display:swap;src:url(figtree-700.woff2) format("woff2")}
-/* VOICE everyday, a bake-along at the counter
-   IDEA a pastry-kitchen prep card: pick your pan, everything rescales, timers live on the steps
-   PICTURE three cake pans drawn to true relative size, the chosen one filled with golden sponge
-   COLOUR yolk yellow field, white ground, cocoa ink, bowl pink accent
-   TYPE Fraunces display + Figtree text
-   LAYOUT laptop: yellow band with title + pans, then left column ingredients/prep, right column steps. Phone: band, pans, ingredients, prep, steps; timer pill fixed at bottom */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#18130e);--ink:light-dark(#26180c,#f6ede0);--mut:light-dark(#76604a,#bca78e);--line:light-dark(#efe4d2,#33291f);--card:light-dark(#fffaf0,#221a13);--yolk:#f6b800;--yolk2:light-dark(#fff3c4,#3b2d0e);--pink:light-dark(#d9877c,#e49a8f);--pink2:light-dark(#fbe7e3,#3a2320);--sponge:#e9b75a;--crust:#b9772e}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
-.band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:1180px;margin:0 auto}
-html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;background:var(--yolk)}
-main{background:var(--bg)}
-header{background:var(--yolk);color:#26180c;padding-top:calc(env(safe-area-inset-top,0px) + 28px);padding-bottom:26px}
-.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
-h1{font:700 clamp(38px,6vw,56px)/1.02 Fraunces,Georgia,serif;letter-spacing:-.02em;margin:0}
-.lede{margin:8px 0 0;font-size:17px;max-width:34ch}
-.pans{display:flex;gap:10px;align-items:flex-end}
-.pan{background:none;border:0;padding:6px 4px;cursor:pointer;display:grid;justify-items:center;gap:4px;font:600 15px Figtree,sans-serif;color:#26180c;border-radius:12px}
-.pan:focus-visible{outline:3px solid #26180c;outline-offset:2px}
-.pan svg{display:block;overflow:visible}
-.pan .rim{fill:#fff8e6;stroke:#26180c;stroke-width:2.5}
-.pan .cake{opacity:0;transition:opacity .25s}
-.pan[aria-pressed=true] .cake{opacity:1}
-.pan[aria-pressed=true] span{background:#26180c;color:var(--yolk);border-radius:99px;padding:0 10px}
-.facts{display:flex;flex-wrap:wrap;gap:12px 22px;margin-top:20px;padding-top:16px;border-top:1.5px solid rgba(38,24,12,.25)}
-.facts b{font:700 clamp(22px,5vw,28px)/1 Fraunces,serif;display:block;white-space:nowrap}
-.facts small{font-size:14px}
-main{padding-block:28px calc(120px + env(safe-area-inset-bottom,0px))}
-.grid{display:grid;gap:28px}
-@media(min-width:900px){.grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:44px}.side{position:sticky;top:16px;align-self:start}}
-h2{font:700 26px/1.1 Fraunces,serif;letter-spacing:-.01em;margin:0 0 12px}
-.ing{list-style:none;margin:0 0 26px;padding:0;border-top:1.5px solid var(--ink)}
-.ing li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:10px 0;border-bottom:1px solid var(--line)}
-.ing .amt{font-weight:700;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
-.ing .note{grid-column:1/-1;color:var(--mut);font-size:14px;margin-top:-4px}
-.ing .late{background:var(--pink2);margin:0 -10px;padding:10px;border-radius:10px;border-bottom:0}
-.prep{list-style:none;margin:0;padding:0}
-.prep label{display:flex;gap:12px;align-items:flex-start;padding:8px 0;cursor:pointer}
-.prep input{width:22px;height:22px;accent-color:var(--crust);margin:2px 0 0;flex:none}
-.prep input:checked+span{color:var(--mut);text-decoration:line-through}
-.steps{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 16px 16px 14px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 12px}
-.step.key{border-color:var(--yolk);box-shadow:inset 0 0 0 1px var(--yolk)}
-.step.done{opacity:.5}
-.num{width:40px;height:40px;border-radius:50%;border:2px solid var(--ink);background:none;color:var(--ink);font:700 18px Fraunces,serif;cursor:pointer}
-.step.done .num{background:var(--ink);color:var(--bg)}
-.step h3{margin:6px 0 2px;font-size:18px;line-height:1.3}
-.step p{margin:0}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.tag{font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--yolk2);white-space:nowrap}
-.tag.warn{background:var(--pink2);color:light-dark(#8e3b31,#f3b8ae)}
-.tbtn{margin-top:12px;font:700 16px Figtree,sans-serif;border:0;border-radius:12px;padding:12px 18px;background:var(--ink);color:var(--bg);cursor:pointer;min-height:44px}
-.tbtn:hover{opacity:.88}
-.ref{grid-column:2;margin-top:12px;display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;align-items:center;background:var(--bg);border-radius:12px;padding:8px;border:1px dashed var(--line)}
-.ref img{width:120px;height:150px;object-fit:cover;border-radius:8px;cursor:zoom-in;display:block}
-.ref b{display:block;font-size:15px}
-.ref span{font-size:14px;color:var(--mut)}
-.body{grid-column:2}
-.looks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 26px}
-.looks figure{margin:0}
-.looks img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px;cursor:zoom-in;display:block}
-.looks figcaption{font-size:14px;margin-top:6px}
-.rules{background:var(--yolk2);border-radius:14px;padding:14px 16px;font-size:15px}
-.rules p{margin:4px 0}
-.donewhen{margin-top:16px;background:var(--pink2);border-radius:14px;padding:14px 16px}
-.reset{background:none;border:1px solid var(--line);color:var(--mut);border-radius:10px;padding:8px 14px;font:600 14px Figtree,sans-serif;cursor:pointer;margin-top:14px}
-.wake{margin-left:auto;align-self:center;background:rgba(38,24,12,.1);color:#26180c;border:1.5px solid #26180c;border-radius:99px;padding:10px 16px;font:700 15px Figtree,sans-serif;cursor:pointer;min-height:44px;white-space:nowrap}
-.wake[aria-pressed=true]{background:#26180c;color:var(--yolk)}
-#pill{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));background:#26180c;color:#fff3c4;border-radius:99px;padding:10px 12px 10px 20px;display:flex;align-items:center;gap:14px;box-shadow:0 6px 20px rgba(0,0,0,.25);z-index:5;max-width:calc(100vw - 32px)}
-#pill .t{font:700 28px/1 Fraunces,serif;font-variant-numeric:tabular-nums}
-#pill .l{font-size:13px;line-height:1.2}
-#pill button{background:var(--yolk);color:#26180c;border:0;border-radius:99px;font:700 14px Figtree,sans-serif;padding:10px 14px;cursor:pointer}
-#pill.ring{animation:ring .5s ease-in-out infinite alternate}
-@keyframes ring{to{background:#b5566a}}
-@media(prefers-reduced-motion:reduce){#pill.ring{animation:none;background:#b5566a}}
-#zoom{position:fixed;inset:0;background:rgba(20,12,6,.88);display:grid;place-items:center;padding:24px;z-index:9;cursor:zoom-out}
-#zoom img{max-height:88vh;max-width:100%;border-radius:12px}
-#zoom p{color:#fff;text-align:center;margin:10px 0 0}
-@media(max-width:600px){.top{grid-template-columns:1fr}.pans{justify-content:space-between}.ref{grid-column:1/-1}.body{grid-column:2}}
-</style>
+@font-face{font-family:Fraunces;src:url(fonts/fraunces.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(fonts/instrument-400.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(fonts/instrument-500.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(fonts/instrument-600.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(fonts/instrument-700.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:Lalezar;src:url(fonts/lalezar-arabic.woff2) format('woff2');unicode-range:U+0600-06FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFF;font-display:swap}
+/* Arian's Bakehouse design system: tokens + recipe kit */
+:root{
+--ground:#fff7f2;
+--surface:#ffffff;
+--surface-sunk:#fbebe6;
+--line:#ecd6cf;
+--ink:#2b1b22;
+--ink-muted:#6b5059;
+--on-ink:#fff7f2;
+--guava:#f25c78;
+--guava-deep:#b2244a;
+--guava-tint:#fde2e7;
+--mango:#ff9f1c;
+--mango-deep:#8a4700;
+--mango-tint:#ffebcc;
+--leaf:#2f9e6b;
+--leaf-deep:#1a6643;
+--leaf-tint:#dcf1e5;
+--sea:#0e4d64;
+--sea-deep:#0e4d64;
+--sea-tint:#d8e9ef;
+--on-guava:#2b1b22;
+--on-mango:#2b1b22;
+--on-leaf:#2b1b22;
+--on-sea:#fff7f2;
+--recipe-cake:var(--mango);
+--recipe-bread:var(--sea);
+--recipe-persian:var(--guava);
+--recipe-green:var(--leaf);
+--focus:#0e4d64;
+--space-1:4px;
+--space-2:8px;
+--space-3:12px;
+--space-4:16px;
+--space-5:24px;
+--space-6:32px;
+--space-7:48px;
+--space-8:72px;
+--radius-sm:8px;
+--radius-md:16px;
+--radius-lg:28px;
+--radius-pill:999px;
+--shadow-float:0 10px 28px rgba(43, 27, 34, 0.22);
+--font-display:Fraunces, Georgia, serif;
+--font-sans:"Instrument Sans", system-ui, sans-serif;
+--font-farsi-display:Lalezar, Vazirmatn, Tahoma, sans-serif;
+--font-farsi:Vazirmatn, Tahoma, sans-serif;
+}
+[data-theme=dark]{--ground:#1a1014;--surface:#24171d;--surface-sunk:#2e1e25;--line:#3f2b33;--ink:#fbefea;--ink-muted:#c7aeb8;--on-ink:#1a1014;--guava:#f7728b;--guava-deep:#ff9aad;--guava-tint:#47202b;--mango:#ffad3a;--mango-deep:#ffc677;--mango-tint:#45300f;--leaf:#4cc08a;--leaf-deep:#93deb8;--leaf-tint:#173a2a;--sea:#1d6e8c;--sea-deep:#9ad4e8;--sea-tint:#12303b;--on-guava:#1a1014;--on-mango:#1a1014;--on-leaf:#1a1014;--on-sea:#fff7f2;--recipe-cake:var(--mango);--recipe-bread:var(--sea);--recipe-persian:var(--guava);--recipe-green:var(--leaf);--focus:#9ad4e8;--shadow-float:0 10px 28px rgba(0, 0, 0, 0.5)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--ground:#1a1014;--surface:#24171d;--surface-sunk:#2e1e25;--line:#3f2b33;--ink:#fbefea;--ink-muted:#c7aeb8;--on-ink:#1a1014;--guava:#f7728b;--guava-deep:#ff9aad;--guava-tint:#47202b;--mango:#ffad3a;--mango-deep:#ffc677;--mango-tint:#45300f;--leaf:#4cc08a;--leaf-deep:#93deb8;--leaf-tint:#173a2a;--sea:#1d6e8c;--sea-deep:#9ad4e8;--sea-tint:#12303b;--on-guava:#1a1014;--on-mango:#1a1014;--on-leaf:#1a1014;--on-sea:#fff7f2;--recipe-cake:var(--mango);--recipe-bread:var(--sea);--recipe-persian:var(--guava);--recipe-green:var(--leaf);--focus:#9ad4e8;--shadow-float:0 10px 28px rgba(0, 0, 0, 0.5)}}
 
-<header class="band">
-  <div class="wrap">
+
+
+/* Arian's Bakehouse recipe kit. Every value comes from tokens.css. Prefix: bk- */
+
+.bk, .bk-page {
+  background: var(--ground);
+  color: var(--ink);
+  font: 400 16px/1.6 var(--font-sans);
+  font-feature-settings: "tnum" 0;
+  -webkit-font-smoothing: antialiased;
+}
+.bk *, .bk-page * { box-sizing: border-box; }
+.bk-num { font-variant-numeric: tabular-nums; }
+
+/* ---------- Hero ---------- */
+.bk-hero {
+  --hero-bg: var(--recipe-cake);
+  --hero-ink: var(--on-mango);
+  --hero-accent: var(--ink);
+  background: var(--hero-bg);
+  color: var(--hero-ink);
+  padding: var(--space-7) var(--space-5) var(--space-5);
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+}
+.bk-hero--cake    { --hero-bg: var(--recipe-cake);    --hero-ink: var(--on-mango); --hero-accent: var(--on-mango); }
+.bk-hero--bread   { --hero-bg: var(--recipe-bread);   --hero-ink: var(--on-sea);   --hero-accent: var(--mango); }
+.bk-hero--persian { --hero-bg: var(--recipe-persian); --hero-ink: var(--on-guava); --hero-accent: var(--on-guava); }
+.bk-hero--green   { --hero-bg: var(--recipe-green);   --hero-ink: var(--on-leaf);  --hero-accent: var(--on-leaf); }
+.bk-hero__inner { max-width: 1120px; margin: 0 auto; }
+.bk-hero__eyebrow { font: 700 12px/1.2 var(--font-sans); letter-spacing: .12em; text-transform: uppercase; margin: 0 0 var(--space-3); }
+.bk-hero__titles { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-2) var(--space-5); }
+.bk-hero__title { font: 700 clamp(40px, 7vw, 64px)/.98 var(--font-display); letter-spacing: -.02em; margin: 0; font-variation-settings: "opsz" 144; }
+.bk-hero__fa { font: 400 clamp(30px, 4.5vw, 40px)/1.2 var(--font-farsi-display); color: var(--hero-accent); margin: 0; direction: rtl; }
+.bk-hero__lede { font: 400 18px/1.5 var(--font-sans); margin: var(--space-3) 0 0; max-width: 46ch; }
+.bk-facts { display: flex; flex-wrap: wrap; gap: var(--space-4) var(--space-6); margin-top: var(--space-5); padding-top: var(--space-4); border-top: 2px solid color-mix(in srgb, var(--hero-ink) 28%, transparent); }
+.bk-fact b { display: block; font: 700 30px/1 var(--font-display); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bk-fact span { display: block; font-size: 13px; line-height: 1.4; margin-top: 4px; opacity: 1; }
+
+/* ---------- Chips and tags ---------- */
+.bk-tags { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.bk-tag { display: inline-flex; align-items: center; gap: var(--space-1); font: 600 13px/1.3 var(--font-sans); padding: 4px 12px; border-radius: var(--radius-pill); background: var(--surface-sunk); color: var(--ink); white-space: nowrap; }
+.bk-tag--time  { background: var(--mango-tint); color: var(--mango-deep); }
+.bk-tag--rest  { background: var(--sea-tint);   color: var(--sea-deep); }
+.bk-tag--warn  { background: var(--guava-tint); color: var(--guava-deep); }
+.bk-tag--good  { background: var(--leaf-tint);  color: var(--leaf-deep); }
+.bk-tag--solid { background: var(--ink); color: var(--on-ink); }
+
+/* ---------- Section titles ---------- */
+.bk-h2 { font: 650 34px/1.05 var(--font-display); letter-spacing: -.01em; margin: var(--space-6) 0 var(--space-4); }
+.bk-h2:first-child { margin-top: 0; }
+.bk-h3 { font: 600 20px/1.25 var(--font-display); margin: 0; }
+
+/* ---------- Batch / pan switch ---------- */
+.bk-switch { display: inline-flex; gap: 4px; padding: 4px; border-radius: var(--radius-pill); background: var(--surface-sunk); }
+.bk-switch button { appearance: none; border: 0; background: transparent; color: var(--ink); font: 700 15px/1 var(--font-sans); padding: 10px 16px; min-height: 40px; border-radius: var(--radius-pill); cursor: pointer; font-variant-numeric: tabular-nums; }
+.bk-switch button[aria-pressed="true"] { background: var(--ink); color: var(--on-ink); }
+.bk-switch button:focus-visible, .bk-btn:focus-visible, .bk-step__num:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.bk-hero .bk-switch { background: color-mix(in srgb, var(--hero-ink) 14%, transparent); }
+.bk-hero .bk-switch button { color: var(--hero-ink); }
+.bk-hero .bk-switch button[aria-pressed="true"] { background: var(--hero-ink); color: var(--hero-bg); }
+
+/* ---------- Ingredients ---------- */
+.bk-ing { width: 100%; border-collapse: collapse; }
+.bk-ing caption { text-align: left; font: 700 12px/1.2 var(--font-sans); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-muted); padding: var(--space-4) 0 var(--space-2); }
+.bk-ing th { text-align: right; font: 600 13px/1.3 var(--font-sans); color: var(--ink-muted); padding: 8px 0 8px 12px; border-bottom: 2px solid var(--ink); }
+.bk-ing th:first-child { text-align: left; padding-left: 0; }
+.bk-ing td { padding: 12px 0 12px 12px; border-bottom: 1px solid var(--line); vertical-align: top; text-align: right; font: 700 16px/1.4 var(--font-sans); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bk-ing td:first-child { text-align: left; padding-left: 0; font-weight: 500; white-space: normal; }
+.bk-ing small { display: block; font: 400 13px/1.4 var(--font-sans); color: var(--ink-muted); margin-top: 2px; }
+.bk-ing .bk-pct { font-weight: 500; color: var(--ink-muted); }
+.bk-ing tr.is-late td { background: var(--guava-tint); }
+.bk-ing tr.is-late td:first-child { border-radius: var(--radius-sm) 0 0 var(--radius-sm); padding-left: 10px; }
+.bk-ing tr.is-late td:last-child { border-radius: 0 var(--radius-sm) var(--radius-sm) 0; padding-right: 10px; }
+
+/* ---------- Method steps ---------- */
+.bk-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
+.bk-step { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 4px var(--space-4); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md); padding: var(--space-4) var(--space-5) var(--space-4) var(--space-4); }
+.bk-step__num { width: 44px; height: 44px; border-radius: var(--radius-pill); border: 2px solid var(--ink); background: transparent; color: var(--ink); font: 700 20px/1 var(--font-display); display: grid; place-items: center; cursor: pointer; padding: 0; }
+.bk-step__body p { margin: 6px 0 0; }
+.bk-step__body .bk-tags { margin-top: var(--space-3); }
+.bk-step--key { border: 2px solid var(--guava); }
+.bk-step--key .bk-step__num { background: var(--guava); border-color: var(--guava); color: var(--on-guava); }
+.bk-step.is-done { background: var(--leaf-tint); border-color: transparent; }
+.bk-step.is-done .bk-step__num { background: var(--leaf); border-color: var(--leaf); color: var(--on-leaf); }
+.bk-step.is-done .bk-h3, .bk-step.is-done p { color: var(--leaf-deep); }
+
+/* ---------- Timeline (rests and folds) ---------- */
+.bk-timeline { display: flex; gap: 4px; align-items: stretch; }
+.bk-timeline__seg { flex: var(--w, 1) 1 0; min-width: 52px; border-radius: var(--radius-sm); padding: 8px 10px; font: 600 13px/1.25 var(--font-sans); background: var(--sea-tint); color: var(--sea-deep); }
+.bk-timeline__seg b { display: block; font: 700 16px/1.1 var(--font-display); font-variant-numeric: tabular-nums; }
+.bk-timeline__seg--work { background: var(--mango); color: var(--on-mango); }
+.bk-timeline__seg--long { background: var(--sea); color: var(--on-sea); }
+.bk-timeline__seg--oven { background: var(--guava); color: var(--on-guava); }
+
+/* ---------- Callouts ---------- */
+.bk-callout { border-radius: var(--radius-md); padding: var(--space-4) var(--space-5); background: var(--surface-sunk); color: var(--ink); }
+.bk-callout > b:first-child { display: block; font: 600 20px/1.25 var(--font-display); margin-bottom: 4px; }
+.bk-callout p { margin: 4px 0 0; }
+.bk-callout--tip  { background: var(--leaf-tint);  color: var(--leaf-deep); }
+.bk-callout--fix  { background: var(--guava-tint); color: var(--guava-deep); }
+.bk-callout--note { background: var(--mango-tint); color: var(--mango-deep); }
+
+/* ---------- Buttons ---------- */
+.bk-btn { appearance: none; border: 0; border-radius: var(--radius-pill); background: var(--ink); color: var(--on-ink); font: 700 15px/1 var(--font-sans); padding: 12px 20px; min-height: 44px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; font-variant-numeric: tabular-nums; }
+.bk-btn--ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--line); }
+
+/* ---------- Floating timer ---------- */
+.bk-timer { display: inline-flex; align-items: center; gap: var(--space-4); background: var(--ink); color: var(--on-ink); border-radius: var(--radius-pill); padding: 10px 10px 10px 22px; box-shadow: var(--shadow-float); }
+.bk-timer__t { font: 700 28px/1 var(--font-display); font-variant-numeric: tabular-nums; }
+.bk-timer__l { font-size: 13px; line-height: 1.25; }
+.bk-timer .bk-btn { background: var(--mango); color: var(--on-mango); min-height: 40px; padding: 10px 16px; }
+
+/* ---------- Layout ---------- */
+.bk-wrap { max-width: 1120px; margin: 0 auto; padding: 0 var(--space-5); }
+.bk-cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); padding: var(--space-6) 0 var(--space-8); }
+@media (min-width: 900px) { .bk-cols { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-7); } .bk-cols > .bk-side { position: sticky; top: var(--space-4); align-self: start; } }
+
+@media (max-width: 480px) { .bk-ing td, .bk-ing th { padding-left: 8px; } .bk-ing td:not(:first-child) { white-space: normal; } .bk-wrap { padding-left: var(--space-4); padding-right: var(--space-4); } }
+
+/* ---------- Print (US Letter) ---------- */
+@media print {
+  @page { size: 8.5in 11in; margin: 0.55in; }
+  .bk, .bk-page { font-size: 10.5pt; background: #fff; }
+  .bk-hero { border-radius: 0 0 var(--radius-md) var(--radius-md); padding: 0.35in 0.4in 0.25in; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .bk-hero__title { font-size: 44pt; }
+  .bk-step, .bk-callout, .bk-ing tr { break-inside: avoid; }
+  .bk-switch, .bk-btn, .bk-timer { display: none !important; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* ---- page: Sponge cake (recipe-cake, mango hero) ---- */
+:root{color-scheme:light dark}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+html,body{margin:0;background:var(--ground)}
+body{overflow-x:clip}
+[hidden]{display:none!important}
+.bk-hero{margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + var(--space-7));padding-left:max(var(--space-5),env(safe-area-inset-left,0px));padding-right:max(var(--space-5),env(safe-area-inset-right,0px))}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--space-5);align-items:end}
+.pans{display:flex;gap:var(--space-3);align-items:flex-end}
+.pan{background:none;border:0;padding:6px 4px;cursor:pointer;display:grid;justify-items:center;gap:6px;font:700 15px var(--font-sans);color:var(--hero-ink);border-radius:var(--radius-md)}
+.pan:focus-visible{outline:3px solid var(--hero-ink);outline-offset:2px}
+.pan svg{display:block;overflow:visible}
+.pan .rim{fill:none;stroke:var(--hero-ink);stroke-width:2.5}
+.pan .cake{fill:var(--on-sea);opacity:0;transition:opacity .2s}
+.pan[aria-pressed=true] .cake{opacity:1}
+.pan span{padding:2px 10px;border-radius:var(--radius-pill)}
+.pan[aria-pressed=true] span{background:var(--hero-ink);color:var(--hero-bg)}
+.prep{list-style:none;margin:0;padding:0}
+.prep label{display:flex;gap:var(--space-3);align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.prep input{width:22px;height:22px;accent-color:var(--leaf);margin:1px 0 0;flex:none}
+.prep input:checked+span{color:var(--ink-muted);text-decoration:line-through}
+.ref{margin-top:var(--space-3);display:grid;grid-template-columns:96px minmax(0,1fr);gap:var(--space-3);align-items:center;background:var(--surface-sunk);border-radius:var(--radius-md);padding:8px}
+.ref img{width:96px;height:120px;object-fit:cover;border-radius:var(--radius-sm);cursor:zoom-in;display:block}
+.ref b{display:block}
+.ref span{font-size:13px;color:var(--ink-muted)}
+.looks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-3)}
+.looks figure{margin:0}
+.looks img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:var(--radius-md);cursor:zoom-in;display:block}
+.looks figcaption{font-size:13px;margin-top:6px;color:var(--ink-muted)}
+.looks figcaption b{color:var(--ink)}
+.stack{display:grid;gap:var(--space-3);margin-top:var(--space-4)}
+.bk-ing{margin-bottom:var(--space-5)}
+#pill{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:5;max-width:calc(100vw - 32px)}
+#pill.ring{animation:ring .5s ease-in-out infinite alternate}
+@keyframes ring{to{background:var(--guava);color:var(--on-guava)}}
+@media(prefers-reduced-motion:reduce){#pill.ring{animation:none;background:var(--guava);color:var(--on-guava)}}
+#zoom{position:fixed;inset:0;background:rgba(26,16,20,.9);display:grid;place-items:center;padding:24px;z-index:9;cursor:zoom-out}
+#zoom img{max-height:86vh;max-width:100%;border-radius:var(--radius-md)}
+#zoom p{color:#fff7f2;text-align:center;margin:10px 0 0}
+main{padding-bottom:120px}
+@media(max-width:640px){.top{grid-template-columns:1fr}.pans{justify-content:space-between}.ref{grid-column:1/-1}}
+</style>
+</head>
+<body class="bk">
+<header class="bk-hero bk-hero--cake">
+  <div class="bk-hero__inner">
     <div class="top">
       <div>
-        <h1>Sponge Cake</h1>
-        <p class="lede">Pick your pan. Every amount and time below changes to match.</p>
+        <p class="bk-hero__eyebrow">Cake · per-egg formula</p>
+        <div class="bk-hero__titles" style="justify-content:flex-start"><h1 class="bk-hero__title">Sponge cake</h1><p class="bk-hero__fa">کیک اسفنجی</p></div>
+        <p class="bk-hero__lede">Pick your pan. Every amount and time below changes to match.</p>
       </div>
       <div class="pans" id="pans" role="group" aria-label="Pan size"></div>
     </div>
-    <div class="facts"><div class="facts" id="facts" style="margin:0;padding:0;border:0"></div><button class="wake" id="wake" aria-pressed="false" hidden>Keep screen on</button></div>
+    <div class="bk-facts" id="facts"></div>
   </div>
 </header>
 
-<main class="band">
-  <div class="wrap grid">
-    <section class="side">
-      <h2>Ingredients</h2>
-      <ul class="ing" id="ing"></ul>
-      <h2>Prep first</h2>
+<main>
+  <div class="bk-wrap bk-cols">
+    <section class="bk-side">
+      <h2 class="bk-h2">Ingredients</h2>
+      <table class="bk-ing"><thead><tr><th>Ingredient</th><th id="panhead">8" pan</th></tr></thead><tbody id="ing"></tbody></table>
+      <h2 class="bk-h2">Prep first</h2>
       <ul class="prep" id="prep"></ul>
     </section>
     <section>
-      <h2>Method</h2>
-      <ol class="steps" id="steps"></ol>
-      <div class="donewhen"><b>Done when</b> the top is golden and springs back, a toothpick comes out clean, and the edges just pull from the pan.</div>
-      <h2 style="margin-top:30px">How it should look</h2>
+      <h2 class="bk-h2">Method</h2>
+      <ol class="bk-steps" id="steps"></ol>
+      <div class="stack">
+        <div class="bk-callout bk-callout--tip"><b>Done when</b><p>The top is golden and springs back, a toothpick comes out clean, and the edges just pull from the pan.</p></div>
+      </div>
+      <h2 class="bk-h2">How it should look</h2>
       <div class="looks">
         <figure><img src="peaks.jpg" alt="Stiff, glossy egg white peaks in a pink bowl" data-c="Whites: stiff, glossy peaks that hold their shape"><figcaption><b>Whites, step 3.</b> Stiff, glossy, peaks hold.</figcaption></figure>
         <figure><img src="yolks.jpg" alt="Pale, thick beaten yolks dripping from the whisk" data-c="Yolks after 2 min: pale, thick, falls in ribbons"><figcaption><b>Yolks, step 6.</b> Pale, thick, falls in ribbons.</figcaption></figure>
       </div>
-      <div class="rules">
-        <p><b>Room-temp eggs</b> whip higher.</p>
-        <p><b>Grease-free bowl</b> for the whites.</p>
-        <p><b>Fold, never stir.</b> The whites are the rise.</p>
-        <p><b>Bare pan sides</b> let the cake climb. Oil goes in the batter, never on the pan.</p>
+      <div class="stack">
+        <div class="bk-callout"><b>Golden rules</b>
+          <p><b>Room-temp eggs</b> whip higher.</p>
+          <p><b>Grease-free bowl</b> for the whites.</p>
+          <p><b>Fold, never stir.</b> The whites are the rise.</p>
+          <p><b>Bare pan sides</b> let the cake climb. Oil goes in the batter, never on the pan.</p>
+        </div>
+        <div class="bk-callout bk-callout--fix"><b>If it sinks</b><p>Usually the whites were under-whipped or the oven was opened too early. Whip until the peaks stand straight up, and don't open the door before the first check time.</p></div>
       </div>
-      <button class="reset" id="reset">Clear all ticks</button>
+      <p style="margin-top:var(--space-5)"><button class="bk-btn bk-btn--ghost" id="reset">Clear all ticks</button></p>
     </section>
   </div>
 </main>
 
-<div id="pill" hidden><div><div class="t" id="pt">2:00</div><div class="l" id="pl"></div></div><button id="pstop">Stop</button></div>
+<div id="pill" class="bk-timer" hidden><div><div class="bk-timer__t" id="pt">2:00</div><div class="bk-timer__l" id="pl"></div></div><button class="bk-btn" id="pstop">Stop</button></div>
 <div id="zoom" hidden><div><img id="zimg" alt=""><p id="zc"></p></div></div>
 
 <script>
 {
-const PANS={6:{eggs:3,bake:[22,25]},8:{eggs:5,bake:[25,30]},10:{eggs:8,bake:[30,35]}};
+const PANS={6:{eggs:3,bake:[22,25]},8:{eggs:5,bake:[25,30]},10:{eggs:8,bake:[25,30]}};
 const frac=x=>{const w=Math.floor(x),r=Math.round((x-w)*4)/4,f={0.25:'¼',0.5:'½',0.75:'¾'}[r]||'';return (w?w+(f?' ':''):'')+f||'0'};
 let size=8,store={};
 try{store=JSON.parse(localStorage.getItem('sponge')||'{}');size=store.size||8}catch(e){}
@@ -159,7 +300,7 @@ store.prep=store.prep||{};store.steps=store.steps||{};
 const calc=s=>{const e=PANS[s].eggs,sug=25*e;return{s,e,sug,sw:Math.ceil(sug/2),sy:Math.floor(sug/2),fl:35*e,bp:frac(e/4),wat:frac(e/2),oil:frac(e/2),bake:PANS[s].bake}};
 
 const pansEl=document.getElementById('pans');
-pansEl.innerHTML=[6,8,10].map(s=>{const d=s*8.6,r=d/2,c=r+3;return `<button class="pan" data-s="${s}" aria-pressed="false" aria-label="${s} inch pan"><svg width="${d+6}" height="${d+6}"><circle class="rim" cx="${c}" cy="${c}" r="${r}"/><g class="cake"><circle cx="${c}" cy="${c}" r="${r-4}" fill="var(--crust)"/><circle cx="${c-r*.08}" cy="${c-r*.08}" r="${r*.78}" fill="var(--sponge)"/><circle cx="${c-r*.22}" cy="${c-r*.25}" r="${r*.3}" fill="#f4d48f"/></g></svg><span>${s}"</span></button>`}).join('');
+pansEl.innerHTML=[6,8,10].map(s=>{const d=s*8.2,r=d/2,c=r+3;return `<button class="pan" data-s="${s}" aria-pressed="false" aria-label="${s} inch pan"><svg width="${d+6}" height="${d+6}" aria-hidden="true"><circle class="cake" cx="${c}" cy="${c}" r="${r}"/><circle class="rim" cx="${c}" cy="${c}" r="${r}"/></svg><span>${s}"</span></button>`}).join('');
 pansEl.onclick=ev=>{const b=ev.target.closest('.pan');if(b){size=+b.dataset.s;store.size=size;save();render()}};
 
 const STEPS=[
@@ -168,30 +309,31 @@ const STEPS=[
  {h:'Add sugar, whip stiff',p:k=>`Add the <b>${k.sw} g</b> sugar gradually, then whip until glossy and the peaks stand straight up.`,tags:['Speed 8–9 (high)'],ref:['peaks.jpg','This is stiff','Glossy, holds sharp peaks. Stop here.']},
  {h:'Move the whites',p:()=>`Scrape them into the second large bowl. No need to wash the mixer bowl.`},
  {h:'Yolks, sugar and vanilla in the bowl',p:k=>`Add the ${k.e} yolks, <b>${k.sy} g</b> sugar and <b>1 capful vanilla</b> to the mixer bowl.`,tags:[['Vanilla goes in now, before beating','warn']]},
- {h:'Beat exactly 2 minutes',p:()=>`Until pale and thick. Time it.`,tags:[['Highest speed','warn'],'Exactly 2:00'],timer:[120,'Yolks: highest speed'],key:1,ref:['yolks.jpg','This is right','Pale, thick, falls off the whisk in ribbons.']},
+ {h:'Beat exactly 2 minutes',p:()=>`Until pale and thick. Time it.`,tags:[['Highest speed','warn'],['Exactly 2:00','solid']],timer:[120,'Yolks: highest speed'],key:1,ref:['yolks.jpg','This is right','Pale, thick, falls off the whisk in ribbons.']},
  {h:'Then add hot water and oil',p:k=>`Add <b>${k.wat} tbsp hot water</b> and <b>${k.oil} tbsp oil</b> and mix them in.`,tags:[['Only after the 2 minutes','warn']],key:1},
  {h:'Fold in the whites',p:()=>`Stir the yolks once with the spatula, add the whites, and fold gently: cut down the middle, sweep the bottom, turn the bowl.`},
- {h:'Fold in the flour, 2 additions',p:k=>`Sift half the flour mix over the batter, fold until nearly gone, then the rest. Stop when no streaks remain.`,tags:['Fold, never stir']},
+ {h:'Fold in the flour, 2 additions',p:()=>`Sift half the flour mix over the batter, fold until nearly gone, then the rest. Stop when no streaks remain.`,tags:[['Fold, never stir','plain']]},
  {h:'Pan, toothpick, tap',p:k=>`Pour into the ${k.s}" pan. Run a toothpick in circles through the batter, then tap the pan on the counter 3–4 times.`},
- {h:'Bake',p:k=>`350°F for <b>${k.bake[0]}–${k.bake[1]} min</b>. Don't open the oven before ${k.bake[0]} min.`,tags:k=>['350°F actual',`${k.bake[0]}–${k.bake[1]} min`],timerK:k=>[k.bake[0]*60,`Bake: check at ${k.bake[0]} min`]},
- {h:'Cool',p:()=>`10 min in the pan, run a knife around the sides, turn out, peel off the parchment. Cool fully before cutting.`,timer:[600,'Cooling in pan']}
+ {h:'Bake',p:k=>`350°F (175°C) for <b>${k.bake[0]}–${k.bake[1]} min</b>. Don't open the oven before ${k.bake[0]} min.`,tags:k=>['350°F actual',`${k.bake[0]}–${k.bake[1]} min`],timerK:k=>[k.bake[0]*60,`Bake: check at ${k.bake[0]} min`],key:1},
+ {h:'Cool',p:()=>`10 min in the pan, run a knife around the sides, turn out, peel off the parchment. Cool fully before cutting.`,tags:[['Rest 10 min','rest']],timer:[600,'Cooling in pan']}
 ];
 
-const tag=t=>Array.isArray(t)?`<span class="tag ${t[1]}">${t[0]}</span>`:`<span class="tag">${t}</span>`;
+const tag=t=>{const [txt,kind]=Array.isArray(t)?t:[t,'time'];return `<span class="bk-tag ${kind==='plain'?'':'bk-tag--'+kind}">${txt}</span>`};
 
 function render(){
   const k=calc(size);
   pansEl.querySelectorAll('.pan').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.s===size));
-  document.getElementById('facts').innerHTML=`<div><b>${k.e} eggs</b><small>room temperature</small></div><div><b>350°F</b><small>actual, check with a thermometer</small></div><div><b>${k.bake[0]}–${k.bake[1]} min</b><small>bake time</small></div>`;
+  document.getElementById('panhead').textContent=`${k.s}" pan`;
+  document.getElementById('facts').innerHTML=`<div class="bk-fact"><b>${k.e} eggs</b><span>room temperature</span></div><div class="bk-fact"><b>350°F</b><span>175°C, check with a thermometer</span></div><div class="bk-fact"><b>${k.bake[0]}–${k.bake[1]} min</b><span>bake time</span></div><div class="bk-fact"><b>${k.s}"</b><span>pan, bottom lined only</span></div>`;
   document.getElementById('ing').innerHTML=[
     ['Eggs',`${k.e} large`,'Room temperature, separated'],
     ['Sugar',`${k.sug} g`,`${k.sw} g for whites · ${k.sy} g for yolks`],
     ['Flour',`${k.fl} g`,'Sifted with the baking powder'],
     ['Baking powder',`${k.bp} tsp`,''],
     ['Vanilla extract','1 capful','With the yolks, before beating'],
-    ['Hot water',`${k.wat} tbsp`,'Just boiled · 1 tbsp per 2 eggs · after the 2-min beat','late'],
-    ['Oil',`${k.oil} tbsp`,'Neutral · 1 tbsp per 2 eggs · after the 2-min beat','late']
-  ].map(([n,a,no,c])=>`<li class="${c||''}"><span>${n}</span><span class="amt">${a}</span>${no?`<span class="note">${no}</span>`:''}</li>`).join('');
+    ['Hot water',`${k.wat} tbsp`,'Just boiled. Goes in after the 2-minute beat.','is-late'],
+    ['Oil',`${k.oil} tbsp`,'Neutral. Goes in after the 2-minute beat.','is-late']
+  ].map(([n,a,no,c])=>`<tr class="${c||''}"><td>${n}${no?`<small>${no}</small>`:''}</td><td>${a}</td></tr>`).join('');
   const prep=[
     'Take the eggs out 1 hour ahead, or sit them in warm tap water for 10 min.',
     'Preheat to <b>350°F actual</b>. Check with an oven thermometer.',
@@ -203,47 +345,45 @@ function render(){
     'Wipe the mixer bowl and whisk completely clean and dry.',
     'Set out a second large bowl, spatula, toothpick, thin knife and rack.'
   ];
-  document.getElementById('prep').innerHTML=prep.map((t,i)=>`<li><label><input type="checkbox" id="p${i}" data-i="${i}" ${store.prep[i]?'checked':''}><span>${t}</span></label></li>`).join('');
+  document.getElementById('prep').innerHTML=prep.map((t,i)=>`<li><label><input type="checkbox" data-i="${i}" ${store.prep[i]?'checked':''}><span>${t}</span></label></li>`).join('');
   document.getElementById('steps').innerHTML=STEPS.map((st,i)=>{
     const tags=typeof st.tags==='function'?st.tags(k):st.tags||[];
     const tm=st.timerK?st.timerK(k):st.timer;
-    return `<li class="step ${st.key?'key':''} ${store.steps[i]?'done':''}" data-i="${i}">
-      <button class="num" data-i="${i}" aria-label="Mark step ${i+1} done">${i+1}</button>
-      <div><h3>${st.h}</h3><p>${st.p(k)}</p>${tags.length?`<div class="tags">${tags.map(tag).join('')}</div>`:''}
-      ${tm?`<button class="tbtn" data-sec="${tm[0]}" data-l="${tm[1]}">Start ${Math.floor(tm[0]/60)}:00 timer</button>`:''}</div>
-      ${st.ref?`<div class="ref"><img src="${st.ref[0]}" alt="${st.ref[1]}" data-c="${st.ref[2]}"><div><b>${st.ref[1]}</b><span>${st.ref[2]} Tap to enlarge.</span></div></div>`:''}
+    return `<li class="bk-step ${st.key?'bk-step--key':''} ${store.steps[i]?'is-done':''}" data-i="${i}">
+      <button class="bk-step__num" data-i="${i}" aria-label="Mark step ${i+1} done">${i+1}</button>
+      <div class="bk-step__body"><h3 class="bk-h3">${st.h}</h3><p>${st.p(k)}</p>${tags.length?`<div class="bk-tags">${tags.map(tag).join('')}</div>`:''}
+      ${tm?`<div style="margin-top:12px"><button class="bk-btn" data-sec="${tm[0]}" data-l="${tm[1]}">Start ${Math.floor(tm[0]/60)}:00</button></div>`:''}
+      ${st.ref?`<div class="ref"><img src="${st.ref[0]}" alt="${st.ref[1]}" data-c="${st.ref[2]}"><div><b>${st.ref[1]}</b><span>${st.ref[2]} Tap to enlarge.</span></div></div>`:''}</div>
     </li>`}).join('');
 }
 
 document.getElementById('prep').onchange=e=>{store.prep[e.target.dataset.i]=e.target.checked;save()};
 document.getElementById('steps').onclick=e=>{
-  const n=e.target.closest('.num');
-  if(n){const i=n.dataset.i;store.steps[i]=!store.steps[i];save();n.closest('.step').classList.toggle('done',store.steps[i]);return}
-  const t=e.target.closest('.tbtn');if(t)startTimer(+t.dataset.sec,t.dataset.l);
+  const n=e.target.closest('.bk-step__num');
+  if(n){const i=n.dataset.i;store.steps[i]=!store.steps[i];save();n.closest('.bk-step').classList.toggle('is-done',store.steps[i]);return}
+  const t=e.target.closest('.bk-btn[data-sec]');if(t)startTimer(+t.dataset.sec,t.dataset.l);
 };
 document.getElementById('reset').onclick=()=>{store.prep={};store.steps={};save();render()};
 
-let tEnd=0,tInt=null,actx=null,wl=null,wantWake=false;
-const wakeBtn=document.getElementById('wake');
-async function lockOn(){try{if(!('wakeLock' in navigator))return;wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null})}catch(e){}}
-function setWake(on){wantWake=on;wakeBtn.setAttribute('aria-pressed',on);wakeBtn.textContent=on?'Screen stays on':'Keep screen on';if(on)lockOn();else if(wl){wl.release();wl=null}}
-if('wakeLock' in navigator){wakeBtn.hidden=false;wakeBtn.onclick=()=>setWake(!wantWake)}
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&wantWake&&!wl)lockOn()});
+let tEnd=0,tInt=null,actx=null;
 const pill=document.getElementById('pill'),pt=document.getElementById('pt'),pl=document.getElementById('pl');
 const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
 function beep(){try{const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=880;o.connect(g);g.connect(actx.destination);g.gain.setValueAtTime(.3,actx.currentTime);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+.6);o.start();o.stop(actx.currentTime+.6)}catch(e){}}
-function startTimer(sec,label){
-  try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
-  try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume()}catch(e){}
-  if(!wantWake)setWake(true);
-  clearInterval(tInt);tEnd=Date.now()+sec*1000;store.timer={end:tEnd,label};save();runTimer(label)}
-function runTimer(label){pl.textContent=label;pill.hidden=false;pill.classList.remove('ring');
+const TK='bk-timer-'+location.pathname+document.title;
+function runTimer(label){
+  clearInterval(tInt);pl.textContent=label;pill.hidden=false;pill.classList.remove('ring');
   const tick=()=>{const left=Math.max(0,Math.round((tEnd-Date.now())/1000));pt.textContent=fmt(left);
-    if(left<=0){clearInterval(tInt);delete store.timer;save();pt.textContent='Done';pill.classList.add('ring');let n=0;const b=setInterval(()=>{beep();if(++n>5)clearInterval(b)},700);try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}}};
+    if(left<=0){clearInterval(tInt);try{localStorage.removeItem(TK)}catch(e){};pt.textContent='Done';pill.classList.add('ring');let n=0;const b=setInterval(()=>{beep();if(++n>5)clearInterval(b)},700);try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}}};
   tick();tInt=setInterval(tick,250);
 }
-document.getElementById('pstop').onclick=()=>{clearInterval(tInt);pill.hidden=true;pill.classList.remove('ring');delete store.timer;save()};
-if(store.timer&&store.timer.end>Date.now()-60000){tEnd=store.timer.end;runTimer(store.timer.label)}
+function startTimer(sec,label){
+  try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume()}catch(e){}
+  tEnd=Date.now()+sec*1000;try{localStorage.setItem(TK,JSON.stringify({end:tEnd,label}))}catch(e){}
+  runTimer(label);
+}
+document.getElementById('pstop').onclick=()=>{clearInterval(tInt);pill.hidden=true;pill.classList.remove('ring');try{localStorage.removeItem(TK)}catch(e){}};
+// resume a timer that was running when the app was closed
+try{const t=JSON.parse(localStorage.getItem(TK)||'null');if(t&&t.end>Date.now()-60000){tEnd=t.end;runTimer(t.label)}}catch(e){}
 
 const zoom=document.getElementById('zoom');
 document.body.addEventListener('click',e=>{const im=e.target.closest('.ref img,.looks img');if(im){document.getElementById('zimg').src=im.getAttribute('src');document.getElementById('zc').textContent=im.dataset.c;zoom.hidden=false}});
@@ -251,8 +391,14 @@ zoom.onclick=()=>zoom.hidden=true;
 document.addEventListener('keydown',e=>{if(e.key==='Escape')zoom.hidden=true});
 
 render();
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
+</script>
+<script>
+// App extras: keep the screen awake while a timer runs, and work offline.
+(()=>{let wl=null;const lock=async()=>{try{if('wakeLock' in navigator&&!wl){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>wl=null)}}catch(e){}};
+document.addEventListener('click',e=>{if(e.target.closest('[data-sec]'))lock()},true);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&!document.getElementById('pill').hidden)lock()});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});})();
 </script>
 </body>
 </html>
